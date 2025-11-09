@@ -1,32 +1,17 @@
-import React from "react";
-import { Routes, Route } from "react-router-dom";
-import AllNotesPage from "@/pages/AllNotes";
-import ArchivedNotesPage from "@/pages/ArchivedNotes";
-import Login from "@/pages/Login";
-import MainLayout from "@/layouts/MainLayout";
-import ProtectedRoute from "@/routes/ProtectedRoute";
-import { AuthProvider } from "@/context/AuthProvider";
-import { NotesProvider } from "@/context/NotesProvider";
+import { Routes, Route, Navigate } from "react-router-dom";
+import LoginPage from "@/pages/LoginPage";
+import Dashboard from "@/pages/Dashboard";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function App() {
   return (
-    <AuthProvider>
-      <NotesProvider>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route
-            element={
-              <ProtectedRoute>
-                <MainLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route path="/" element={<AllNotesPage />} />
-            <Route path="/archived" element={<ArchivedNotesPage />} />
-            <Route path="/tag/:tag" element={<div>صفحة التاج</div>} />
-          </Route>
-        </Routes>
-      </NotesProvider>
-    </AuthProvider>
+    <>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+      <Toaster />
+    </>
   );
 }
